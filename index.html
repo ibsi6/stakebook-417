@@ -7,10 +7,12 @@ section{padding:22px 0 16px;border-bottom:1px solid #45474b}h1,h2,p{margin:0}h1,
 button,input{border:1px solid #414348;color:inherit;font:inherit;border-radius:3px;background:#1b1d21}input{width:100%;height:30px;text-align:right;padding:0 6px 0 16px;font-variant-numeric:tabular-nums}input:focus{outline:1px solid #ddd}input::placeholder{color:#878a90}button{cursor:pointer;padding:9px 14px}button:hover{border-color:#aaa}.go{background:#eee;color:#101113;font-weight:bold}.go:hover{background:white}button:disabled{opacity:.5;cursor:default}footer{position:sticky;bottom:0;background:#101113;border-top:1px solid #56585c;padding:14px 0;gap:14px}footer div{min-width:110px}#help{margin-left:auto;border:none;text-decoration:underline;background:none;color:#b8bbc2}#summary:not(:empty){padding:14px 0}#error,.loss{color:#ff9999}.win{color:#86d6aa}dialog{background:#191a1d;color:inherit;width:min(460px,95%);padding:24px;border:1px solid #555}dialog p{margin:16px 0}dialog::backdrop{background:#0009}output{overflow-wrap:anywhere}
 @media(min-width:941px) and (max-width:1130px){.grid{gap:1.5%}.line{font-size:14px;gap:3px}.line>:last-child{width:70px}.line>:nth-child(2){width:43px}}@media(max-width:940px){main{max-width:640px}.grid{grid-template-columns:1fr;gap:8px}footer{flex-wrap:wrap;gap:8px}footer div{min-width:80px}footer b,.bank{font-size:17px}button{padding:9px}input{font-size:16px}section{align-items:start}#error:empty{display:none}}
 @media(max-width:540px){#help{margin-left:auto}footer .go{width:100%}footer b{font-size:15px}footer{gap:4px}button{padding:8px 5px}section p{font-size:13px}.line{font-size:14px}.line>:last-child{width:76px}}
+.danger{background:#bc2934;color:white;border-color:#df4651}.danger:hover{background:#d4333f}#resetDialog div{display:flex;gap:10px;justify-content:flex-end}
 </style>
 <main><section><div><h1 id=title></h1><p id=hint></p></div><div style="text-align:right"><small>Bankroll</small><div class=bank id=bank></div></div></section>
 <div id=board class=grid></div><div id=summary></div>
-<footer><div><small id=l1>Staked</small><b id=total></b></div><div><small id=l2>Available</small><b id=left></b></div><span id=error role=alert></span><button id=help onclick="rules.showModal()">Rules</button><button id=clear>Clear</button><button id=go class=go></button></footer></main>
+<footer><div><small id=l1>Staked</small><b id=total></b></div><div><small id=l2>Available</small><b id=left></b></div><span id=error role=alert></span><button id=help onclick="rules.showModal()">Rules</button><button id=resetGame class=danger>Reset game</button><button id=clear>Clear</button><button id=go class=go></button></footer></main>
+<dialog id=resetDialog aria-labelledby=resetTitle><strong id=resetTitle>Reset the entire game?</strong><p>This clears all bets and round results and returns you to round 1 with $1,000.</p><div><button autofocus id=cancelReset>Cancel</button><button class=danger id=confirmReset>Reset game</button></div></dialog>
 <dialog id=rules><strong>How to play</strong><p>Start with $1,000 in play money. Choose your allocations over three rounds and be ready to explain your risk and expected return. Enter whole dollars on any combination of bets. Unstaked money carries forward.</p><p>Alternating means HTHT or THTH. Each round uses one shared set of four coin flips, two six-sided dice and one card from a fresh 52-card deck. Assume fair, independent draws. Every matching bet wins, including overlapping bets.</p><p>Odds show profit. A $10 win at 2.5:1 returns $35 including your stake. A loss costs $10. Locking ends the round. The next round has the same bets at new prices.</p><button class=go onclick="rules.close()">Got it</button></dialog>
 <script>
 const markets=[
@@ -77,6 +79,12 @@ function update(){
  $('error').textContent=bad?'Whole dollars only':sum*10>cash?'Over bankroll':''
  $('total').textContent=bad?'—':money(sum);$('left').textContent=bad?'—':money((cash-sum*10)/10)
  $('go').disabled=!!$('error').textContent;$('go').textContent=sum?'Lock bets':'Pass round'
+}
+$('resetGame').onclick=()=>$('resetDialog').showModal()
+$('cancelReset').onclick=()=>$('resetDialog').close()
+$('confirmReset').onclick=()=>{
+ $('resetDialog').close()
+ t=1; cash=10000; history=[]; stakes=[]; show()
 }
 $('board').oninput=update
 $('clear').onclick=()=>{inputs.forEach(el=>el.value='');update()}
