@@ -1,39 +1,73 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Stakebook</title>
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Round 1 of 3</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f6f6f2;color:#182334;font:16px Arial,sans-serif;font-variant-numeric:tabular-nums}main,nav{width:min(1180px,94%);margin:auto}header{border-bottom:1px solid #ccd0d3}nav,section,footer,.line,h2{display:flex;align-items:center;justify-content:space-between}nav{height:66px}strong{font-size:23px;letter-spacing:-1px}i{display:inline-block;width:21px;height:20px;transform:skew(-20deg);background:repeating-linear-gradient(90deg,#244fee 0 5px,transparent 5px 8px);margin-right:10px}button,input{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0;font-size:15px;font-weight:bold;padding:10px}button:hover{color:#244fee}section{margin:34px 0 24px;gap:16px}h1{font-size:clamp(34px,4vw,48px);letter-spacing:-2px;margin:0 0 8px}small,.labels{font: bold 12px monospace;text-transform:uppercase;letter-spacing:1px;color:#596475}p{margin:0;color:#586274;line-height:1.5}.bank{text-align:right;font:bold 32px monospace}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}article{background:white;border:1px solid #ccd1d7;border-radius:8px;padding:0 16px 6px}h2{margin:0;height:80px;letter-spacing:-.6px;font-size:23px}svg{width:86px;height:60px;stroke:#193ab1;fill:#fff;stroke-width:2}.line{height:54px;border-top:1px solid #e2e5e9;gap:4px;font-size:15px}.line>:first-child{flex:1}.line>:nth-child(2){width:53px;text-align:right;margin-right:9px}.line>:last-child{width:84px;text-align:right}.labels{height:34px;font-size:11px}.odds{font: bold 15px monospace;color:#2446bd}label{position:relative}label:before{content:'$';position:absolute;left:8px;top:9px;color:#77808b}input{width:100%;height:36px;border:1px solid #cbd1da;border-radius:5px;text-align:right;padding:0 7px 0 18px;font:16px monospace;background:#fafbfc}input:focus{outline:2px solid #244fee}footer{margin:20px 0;gap:20px;padding:18px 0;border-top:2px solid;flex-wrap:wrap}footer b{display:block;font: bold 22px monospace;margin-top:5px}#clear{margin-left:auto}.go{background:#244fee;color:white;border-radius:5px;padding:16px 24px;font-size:16px}.go:hover{background:#193ab1;color:white}button:disabled{opacity:.5;cursor:default}dialog{width:min(470px,94%);border:0;border-radius:10px;padding:26px;color:inherit}dialog::backdrop{background:#13223b66}dialog p{margin:12px 0 22px}.win{color:#08704c}.loss,#error{color:#b7382d}output{font:bold 14px monospace}#error{font-size:14px}#summary{line-height:1.7}em{font: bold 19px monospace;color:#2446bd}
-@media(max-width:1050px){.grid{grid-template-columns:1fr}main,nav{max-width:640px}footer{position:sticky;bottom:0;background:#f6f6f2;margin:0;padding:10px 0;gap:9px}footer b{font-size:16px}.go{padding:12px}section{align-items:start;margin:20px 0}.bank{font-size:21px}section p{font-size:14px}h1{font-size:30px}#error:empty{display:none}}
+*{box-sizing:border-box}body{margin:0;background:#101113;color:#eceef0;font:15px Arial,sans-serif;font-variant-numeric:tabular-nums;color-scheme:dark}main{width:min(1280px,95%);margin:auto}
+section,h2,footer,.line{display:flex;align-items:center;justify-content:space-between;gap:8px}
+section{padding:22px 0 16px;border-bottom:1px solid #45474b}h1,h2,p{margin:0}h1,strong{font-size:21px}h2{font-size:17px;padding:17px 0 10px}p{color:#afb2ba;margin-top:6px;line-height:1.4}small,.labels{font-size:12px;color:#a8abb3}em{font:16px monospace}.bank,footer b{font-size:20px;font-weight:600;display:block;margin-top:3px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3%}.line{min-height:39px;border-bottom:1px solid #2a2c30;padding:4px 0}.labels{min-height:29px;border-color:#46484c}.line>:first-child{flex:1}.line>:nth-child(2){width:51px;text-align:right;margin-right:7px}.line>:last-child{text-align:right;width:84px}.odds{color:#c7cbd2}label{position:relative}label:before{content:'$';position:absolute;left:7px;top:6px;color:#90939b}
+button,input{border:1px solid #414348;color:inherit;font:inherit;border-radius:3px;background:#1b1d21}input{width:100%;height:30px;text-align:right;padding:0 6px 0 16px;font-variant-numeric:tabular-nums}input:focus{outline:1px solid #ddd}input::placeholder{color:#878a90}button{cursor:pointer;padding:9px 14px}button:hover{border-color:#aaa}.go{background:#eee;color:#101113;font-weight:bold}.go:hover{background:white}button:disabled{opacity:.5;cursor:default}footer{position:sticky;bottom:0;background:#101113;border-top:1px solid #56585c;padding:14px 0;gap:14px}footer div{min-width:110px}#help{margin-left:auto;border:none;text-decoration:underline;background:none;color:#b8bbc2}#summary:not(:empty){padding:14px 0}#error,.loss{color:#ff9999}.win{color:#86d6aa}dialog{background:#191a1d;color:inherit;width:min(460px,95%);padding:24px;border:1px solid #555}dialog p{margin:16px 0}dialog::backdrop{background:#0009}output{overflow-wrap:anywhere}
+@media(max-width:1080px){main{max-width:640px}.grid{grid-template-columns:1fr;gap:8px}footer{flex-wrap:wrap;gap:8px}footer div{min-width:80px}footer b,.bank{font-size:17px}button{padding:9px}input{font-size:16px}section{align-items:start}#error:empty{display:none}}
+@media(max-width:540px){#help{margin-left:auto}footer .go{width:100%}footer b{font-size:15px}footer{gap:4px}button{padding:8px 5px}section p{font-size:13px}.line{font-size:14px}.line>:last-child{width:76px}}
 </style>
-<header><nav><strong><i></i>Stakebook</strong><button onclick="rules.showModal()">How to play ↗</button></nav></header>
 <main><section><div><h1 id=title></h1><p id=hint></p></div><div style="text-align:right"><small>Bankroll</small><div class=bank id=bank></div></div></section>
 <div id=board class=grid></div><div id=summary></div>
-<footer><div><small id=l1>Staked</small><b id=total></b></div><div><small id=l2>Available</small><b id=left></b></div><span id=error role=alert></span><button id=clear>Clear</button><button id=go class=go></button></footer></main>
-<dialog id=rules><strong>How to play</strong><p>Start with $1,000 in play money. Aim for the highest final bankroll after three rounds. Enter whole dollars on any combination of bets. Unstaked money carries forward.</p><p>Each round uses one shared set of four coin flips, two six-sided dice and one card from a fresh 52-card deck. Assume fair, independent draws. Every matching bet wins, including overlapping bets.</p><p>Odds show profit. A $10 win at 2.5:1 returns $35 including your stake. A loss costs $10. Locking ends the round. The next round has the same bets at new prices.</p><button class=go onclick="rules.close()">Got it</button></dialog>
+<footer><div><small id=l1>Staked</small><b id=total></b></div><div><small id=l2>Available</small><b id=left></b></div><span id=error role=alert></span><button id=help onclick="rules.showModal()">Rules</button><button id=clear>Clear</button><button id=go class=go></button></footer></main>
+<dialog id=rules><strong>How to play</strong><p>Start with $1,000 in play money. Choose your allocations over three rounds and be ready to explain your risk and expected return. Enter whole dollars on any combination of bets. Unstaked money carries forward.</p><p>Alternating means HTHT or THTH. Each round uses one shared set of four coin flips, two six-sided dice and one card from a fresh 52-card deck. Assume fair, independent draws. Every matching bet wins, including overlapping bets.</p><p>Odds show profit. A $10 win at 2.5:1 returns $35 including your stake. A loss costs $10. Locking ends the round. The next round has the same bets at new prices.</p><button class=go onclick="rules.close()">Got it</button></dialog>
 <script>
 const markets=[
-['3 or 4 heads',2.5,2.4,3.5],['0 or 1 head',2,2.5,3],['Exactly 2 heads',1.5,1.8,2],['Even number of heads',1,0.8,0.9],['First coin heads',0.9,1.1,1.4],['All four match',8,6,11],
-['Sum above 7',1.1,1.6,1.7],['Sum below 7',1.6,1.2,1.8],['Sum of 7',5,5,6],['Doubles',4,6,9],['Even sum',0.9,1,0.8],['At least one 6',2,2.6,3.5],
-['Red',1,1.1,1.2],['Black',0.9,1.1,1.2],['Face card (J, Q, K)',3.6,3,5],['Ace',11,15,20],['Heart',2.6,3.4,4],['Rank 2 through 10',0.4,0.4,0.4]]
+['3 or 4 heads', 2.5, 2.4, 3.5],
+['0 or 1 head', 2, 2.5, 3],
+['Exactly 2 heads', 1.5, 1.8, 2],
+['Even number of heads', 1, 0.8, 0.9],
+['First coin heads', 0.9, 1.1, 1.4],
+['All four match', 8, 6, 11],
+['Exactly 1 head', 3, 2.8, 3.6],
+['Exactly 3 heads', 2.7, 3.6, 4],
+['First two match', 0.9, 1, 1.6],
+['First two heads', 3.4, 3.2, 4.4],
+['Alternating H/T', 6, 8, 12],
+['Four heads', 17, 23, 39],
+['Sum above 7', 1.1, 1.6, 1.7],
+['Sum below 7', 1.6, 1.2, 1.8],
+['Sum of 7', 5, 5, 6],
+['Doubles', 4, 6, 9],
+['Even sum', 0.9, 1, 0.8],
+['At least one 6', 2, 2.6, 3.5],
+['Both dice odd', 3, 3.6, 4],
+['First die above 4', 1.8, 2, 3],
+['Sum of 11', 19, 16, 29],
+['Sum of 4 or less', 4.6, 5.6, 7],
+['Dice differ by 1', 2.4, 3, 3.2],
+['Two ones', 39, 49, 79],
+['Red', 1, 1.1, 1.2],
+['Black', 0.9, 1.1, 1.2],
+['Face card (J, Q, K)', 3.6, 3, 5],
+['Ace', 11, 15, 20],
+['Heart', 2.6, 3.4, 4],
+['Rank 2 through 10', 0.4, 0.4, 0.4],
+['Diamond', 3, 2.8, 3.6],
+['Spade', 2.7, 3.2, 3.1],
+['King', 13, 11, 17],
+['Red ace', 23, 30, 39],
+['Black face card', 7, 9, 10],
+['King of diamonds', 59, 75, 129]]
 
 const $=id=>document.getElementById(id),money=n=>n.toLocaleString('en-US',{style:'currency',currency:'USD',minimumFractionDigits:n%1?2:0})
-const art=['<g transform="rotate(-14 50 30)"><ellipse cx="34" cy="36" rx="23" ry="18" fill="#b7cbff"/><ellipse cx="34" cy="31" rx="23" ry="18"/><circle cx="63" cy="31" r="24" fill="#b7cbff"/><circle cx="67" cy="29" r="23"/><circle cx="67" cy="29" r="18"/><path fill="#244fee" d="M67 17l7 12-7 12-7-12Z"/></g>',
-[0,1].map(j=>'<g transform="translate('+(j?48:10)+' '+(j?18:6)+') rotate('+(j?12:-15)+' 19 19)"><rect y="4" width="38" height="38" rx="6" fill="#adc4ff"/><rect width="38" height="38" rx="6"/>'+[9,19,29].map(v=>'<circle fill="#244fee" cx="'+v+'" cy="'+v+'" r="2.5"/>').join('')+(j?'':'<circle cx="9" cy="29" r="2.5"/><circle cx="29" cy="9" r="2.5"/>')+'</g>').join(''),
-'<rect x="26" y="6" width="35" height="49" rx="4" fill="#adc4ff" transform="rotate(-15 43 30)"/><g transform="rotate(13 64 30)"><rect x="47" y="6" width="35" height="49" rx="4"/><path fill="#244fee" d="M64 19l8 11-8 11-8-11Z"/></g>']
 let t=1,cash=10000,done=false,history=[],inputs=[],stakes=[]
 function show(result){
  done=!!result
  let end=done&&(t===3||cash<10)
  $('title').textContent=end?'Final bankroll':done?'Round '+t+' results':'Round '+t+' of 3'
- $('hint').textContent=done?'Rows show net profit or loss. ✓ marks each winning outcome.':'Enter whole-dollar stakes. All bets in each group share one outcome.'
- $('bank').textContent=money(cash/10)
- $('board').innerHTML=['Four coins','Two dice','One card'].map((name,j)=>'<article><h2>'+name+(done?'<em>'+[result.coins.split('').join(' '),result.a+' + '+result.b+' = '+(result.a+result.b),result.card][j]+'</em>':'<svg viewBox="0 0 100 62">'+art[j]+'</svg>')+'</h2><div class="line labels"><span>Outcome</span><span>Odds</span><span>'+(done?'Net':'Stake')+'</span></div>'+markets.slice(j*6,j*6+6).map(([n,...o],k)=>{
- let i=j*6+k,w=result?.wins[i],v=stakes[i]*(w?o[t-1]:-1)
+ $('hint').textContent=done?'Rows show net profit or loss. Winning outcomes are marked with a check.':'Enter whole-dollar stakes. All bets in each group share one outcome.'
+ document.title=$('title').textContent; $('bank').textContent=money(cash/10)
+ $('board').innerHTML=['Four coins','Two dice','One card'].map((name,j)=>'<article><h2>'+name+(done?'<em>'+[result.coins.split('').join(' '),result.a+' + '+result.b+' = '+(result.a+result.b),result.card][j]+'</em>':'')+'</h2><div class="line labels"><span>Outcome</span><span>Odds</span><span>'+(done?'Net':'Stake')+'</span></div>'+markets.slice(j*12,j*12+12).map(([n,...o],k)=>{
+ let i=j*12+k,w=result?.wins[i],v=stakes[i]*(w?o[t-1]:-1)
  return '<div class=line><span class="'+(w?'win':'')+'">'+(w?'✓ ':'')+n+(done&&stakes[i]?'<br><small>'+money(stakes[i])+' bet</small>':'')+'</span><span class=odds>'+o[t-1]+':1</span>'+(done?'<output class="'+(v>0?'win':'loss')+'">'+(v?(v>0?'+':'')+money(Math.round(v*10)/10):'')+'</output>':'<label><input inputmode=numeric placeholder="0" aria-label="'+n+'" maxlength=8></label>')+'</div>'
  }).join('')+'</article>').join('')
  $('clear').hidden=done;$('error').textContent=''
  $('l1').textContent=done?'Round net':'Staked';$('l2').textContent=done?'Returned':'Available'
- $('summary').textContent=end?'Started at $1,000  ·  '+history.map((v,i)=>'Round '+(i+1)+' → '+money(v/10)).join('  ·  '):''
+ $('summary').textContent=end?'Started at $1,000  ·  '+history.map((v,i)=>'Round '+(i+1)+' '+money(v/10)).join('  ·  '):''
  $('go').disabled=false
- if(done){$('go').textContent=end?'Play again':'Next round →'}
+ if(done){$('go').textContent=end?'Play again':'Next round'}
  else{inputs=[...document.querySelectorAll('input')];update()}
  window.scrollTo(0,0)
 }
@@ -42,7 +76,7 @@ function update(){
  let bad=inputs.some(el=>!/^[0-9]*$/.test(el.value))
  $('error').textContent=bad?'Whole dollars only':sum*10>cash?'Over bankroll':''
  $('total').textContent=bad?'—':money(sum);$('left').textContent=bad?'—':money((cash-sum*10)/10)
- $('go').disabled=!!$('error').textContent;$('go').textContent=sum?'Lock bets →':'Pass round →'
+ $('go').disabled=!!$('error').textContent;$('go').textContent=sum?'Lock bets':'Pass round'
 }
 $('board').oninput=update
 $('clear').onclick=()=>{inputs.forEach(el=>el.value='');update()}
@@ -52,7 +86,7 @@ $('go').onclick=async()=>{
  try{
  const draws=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob('W1siSFRISCIsMiw1LCI54pmjIl0sWyJUVEhUIiw2LDMsIlHimaUiXSxbIkhUVEgiLDIsMiwiQeKZoCJdXQ=='),x=>x.charCodeAt(0))))
 const [coins,a,b,card]=draws[t-1],h=coins.split('H').length-1,s=a+b,red='♥♦'.includes(card[1]),face='JQK'.includes(card[0]),ace=card[0]=='A'
- let res={coins,a,b,card,wins:[h>=3,h<=1,h==2,h%2==0,coins[0]=='H',h==0||h==4,s>7,s<7,s==7,a==b,s%2==0,a==6||b==6,red,!red,face,ace,card[1]=='♥',!face&&!ace]}
+ let res={coins,a,b,card,wins:[h>=3,h<=1,h==2,h%2==0,coins[0]=='H',h==0||h==4,h==1,h==3,coins[0]==coins[1],coins.startsWith("HH"),["HTHT","THTH"].includes(coins),h==4,s>7,s<7,s==7,a==b,s%2==0,a==6||b==6,a*b%2==1,a>4,s==11,s<=4,Math.abs(a-b)==1,s==2,red,!red,face,ace,card[1]=='♥',!face&&!ace,card.endsWith('♦'),card.endsWith('♠'),card[0]=='K',red&&ace,!red&&face,card=='K♦']}
  let paid=stakes.reduce((a,v,i)=>a+(res.wins[i]?v*Math.round(10+markets[i][t]*10):0),0),net=paid-10*stakes.reduce((a,b)=>a+b)
  cash+=net;history.push(cash);$('total').textContent=money(net/10);$('left').textContent=money(paid/10);show(res)
  }catch{inputs.forEach(el=>el.disabled=false);update();$('error').textContent='Could not settle. Try again.'}
